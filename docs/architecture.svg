@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#1d4ed8"/><stop offset="100%" style="stop-color:#0891b2"/></linearGradient>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="470" fill="#f8fafc" rx="12"/>
+  <rect x="230" y="10" width="300" height="28" rx="8" fill="url(#hg)"/>
+  <text x="380" y="29" text-anchor="middle" fill="white" font-size="12" font-weight="bold">mcp-mes — Manufacturing Execution System</text>
+
+  <!-- agents -->
+  <rect x="40" y="48" width="680" height="40" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="380" y="62" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e40af">MES Agents</text>
+  <text x="380" y="78" text-anchor="middle" font-size="7" fill="#1d4ed8">Test Yield Monitor · Batch Release · Work Instructions · OEE Analyst · Line Monitor · Schedule Optimizer · Recall Traceability · Work Order Planner</text>
+  <line x1="380" y1="88" x2="380" y2="104" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- lifecycle -->
+  <rect x="40" y="108" width="680" height="56" rx="10" fill="#faf5ff" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="380" y="125" text-anchor="middle" font-size="9" font-weight="bold" fill="#6b21a8">Work Order Lifecycle (gated transitions)</text>
+  <text x="380" y="145" text-anchor="middle" font-size="8.5" fill="#7c3aed">draft → scheduled → released* → in_progress → completed → closed*</text>
+  <text x="380" y="158" text-anchor="middle" font-size="7" fill="#9333ea">release needs schedule + routing + work centers (assigns lot) · close needs good output</text>
+  <line x1="380" y1="164" x2="380" y2="180" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- tools -->
+  <rect x="30" y="184" width="700" height="92" rx="10" fill="white" stroke="#0891b2" stroke-width="2"/>
+  <rect x="30" y="184" width="700" height="22" rx="10" fill="url(#hg)"/>
+  <text x="380" y="199" text-anchor="middle" fill="white" font-size="10" font-weight="bold">24 Tools</text>
+  <g font-size="7.5" font-weight="bold" fill="#155e75" text-anchor="middle">
+    <text x="120" y="224">Work Centers (4)</text>
+    <text x="300" y="224">Work Orders &amp; Routing (10)</text>
+    <text x="490" y="224">Runs &amp; OEE (5)</text>
+    <text x="650" y="224">Test/Trace (5)</text>
+  </g>
+  <g font-size="6.5" fill="#0e7490" text-anchor="middle">
+    <text x="120" y="240">create · status*</text>
+    <text x="120" y="251">list · monitor</text>
+    <text x="300" y="240">create · schedule · release*</text>
+    <text x="300" y="251">ops · output · close* · cancel*</text>
+    <text x="490" y="240">start_run · downtime</text>
+    <text x="490" y="251">output · end · get_oee</text>
+    <text x="650" y="240">record_test · yield</text>
+    <text x="650" y="251">consume · trace fwd/back</text>
+  </g>
+  <line x1="380" y1="276" x2="380" y2="292" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- analytics -->
+  <rect x="80" y="296" width="600" height="50" rx="10" fill="#ecfeff" stroke="#06b6d4" stroke-width="1.5"/>
+  <text x="380" y="314" text-anchor="middle" font-size="9" font-weight="bold" fill="#155e75">Derived from execution data</text>
+  <text x="380" y="332" text-anchor="middle" font-size="7.5" fill="#0e7490">OEE = Availability × Performance × Quality   ·   first-pass yield + defect Pareto   ·   forward/backward genealogy</text>
+  <line x1="380" y1="346" x2="380" y2="362" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- store -->
+  <rect x="100" y="366" width="560" height="58" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="380" y="384" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#166534">MesStore (in-memory, Mutex-guarded · fictitious data)</text>
+  <text x="380" y="402" text-anchor="middle" font-size="7.5" fill="#15803d">work centers · work orders + routing + audit · runs + downtime · tests · material consumption graph</text>
+  <text x="380" y="416" text-anchor="middle" font-size="7" fill="#9ca3af">* gated floor-control writes require approval · reads/reports read_only · HealthCheck + manifest</text>
+</svg>

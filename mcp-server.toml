@@ -1,0 +1,179 @@
+server_id = "mcp_mes"
+display_name = "Manufacturing Execution System"
+version = "1.0.0"
+domain = "manufacturing"
+sdk_version = "0.1.0"
+risk_level = "medium"
+writes_allowed = "gated"
+transports = ["stdio"]
+credentials = []
+governance_gates = []
+environments = ["development", "staging", "production"]
+
+[[tools]]
+name = "create_work_center"
+description = "Register a work center / line station with an ideal cycle time"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "get_work_center"
+description = "Get a work center"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "list_work_centers"
+description = "List work centers (optionally by line)"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "set_work_center_status"
+description = "Set a work center status (running/idle/setup/down/maintenance)"
+risk_class = "internal_write"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "create_work_order"
+description = "Create a work order with a routing of operations"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "get_work_order"
+description = "Get a work order with routing, output, and audit trail"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "search_work_orders"
+description = "Search work orders by domain/status/line"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "schedule_work_order"
+description = "Schedule a work order to a line and time window"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "release_work_order"
+description = "Release a scheduled work order to the floor (gated on routing/work centers)"
+risk_class = "internal_write"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "start_operation"
+description = "Start a routing operation by sequence"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "complete_operation"
+description = "Complete a routing operation"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "record_output"
+description = "Record good/scrap output against a work order"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "close_work_order"
+description = "Close/disposition a completed work order (requires good output)"
+risk_class = "internal_write"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "cancel_work_order"
+description = "Cancel a work order with a reason"
+risk_class = "internal_write"
+requires_approval = true
+credential_bindings = []
+
+[[tools]]
+name = "start_run"
+description = "Start a production run on a work center"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "log_run_output"
+description = "Log good/scrap counts against a run"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "log_downtime"
+description = "Log a downtime event on a run (for OEE availability)"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "end_run"
+description = "End a production run"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "get_oee"
+description = "Compute OEE (availability × performance × quality) for a run"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "record_test"
+description = "Record a unit test result (pass/fail with defect code)"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "yield_report"
+description = "First-pass yield and defect Pareto for a work order or all"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "consume_material"
+description = "Record consumption of a component lot into a work order (genealogy)"
+risk_class = "internal_write"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "trace_forward"
+description = "Forward trace (recall): work orders/output lots that used a component lot"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
+
+[[tools]]
+name = "trace_backward"
+description = "Backward trace: component lots consumed into a work order"
+risk_class = "read_only"
+requires_approval = false
+credential_bindings = []
