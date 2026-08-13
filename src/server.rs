@@ -80,7 +80,7 @@ pub struct ComponentLotInput { pub component_lot: String }
 #[derive(Clone)]
 pub struct MesServer { pub store: Arc<MesStore> }
 
-#[tool_router(server_handler)]
+#[tool_router]
 impl MesServer {
     // ── work centers ─────────────────────────────────────────────────────
 
@@ -240,4 +240,11 @@ impl HealthCheck for MesServer {
     async fn check_health(&self) -> HealthStatus {
         HealthStatus { healthy: true, message: Some("operational".into()), latency_ms: Some(1) }
     }
+}
+
+adk_mcp_sdk::mcp_2026_server! {
+    server: MesServer,
+    task_tools: ["start_run", "log_run_output", "end_run"],
+    approval_tools: ["set_work_center_status", "release_work_order", "close_work_order", "cancel_work_order"],
+    cache_ttl_ms: 60_000,
 }
