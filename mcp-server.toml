@@ -1,179 +1,179 @@
 server_id = "mcp_mes"
-display_name = "Manufacturing Execution System"
+display_name = "Mes"
 version = "1.0.0"
 domain = "manufacturing"
-sdk_version = "0.1.0"
+sdk_version = "0.2.0"
 risk_level = "medium"
 writes_allowed = "gated"
 transports = ["stdio"]
 credentials = []
-governance_gates = []
+governance_gates = ["mrtr_approval"]
 environments = ["development", "staging", "production"]
 
 [[tools]]
 name = "create_work_center"
-description = "Register a work center / line station with an ideal cycle time"
+description = "Register a work center / line station with an ideal cycle time (secs/unit) used for OEE."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "get_work_center"
-description = "Get a work center"
+description = "Get a work center."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "list_work_centers"
-description = "List work centers (optionally by line)"
+description = "List work centers, optionally by line. Use for production-line monitoring."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "set_work_center_status"
-description = "Set a work center status (running/idle/setup/down/maintenance)"
+description = "Set a work center status (running/idle/setup/down/maintenance). Gated."
 risk_class = "internal_write"
 requires_approval = true
 credential_bindings = []
 
 [[tools]]
 name = "create_work_order"
-description = "Create a work order with a routing of operations"
+description = "Create a work order with a routing (ordered operations, each with optional work center and digital work instructions)."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "get_work_order"
-description = "Get a work order with routing, output, and audit trail"
+description = "Get a work order with its routing, output counts, and audit trail."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "search_work_orders"
-description = "Search work orders by domain/status/line"
+description = "Search work orders by domain/status/line (priority then schedule order)."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "schedule_work_order"
-description = "Schedule a work order to a line and time window"
+description = "Schedule a work order to a line and time window. start is RFC3339 (defaults now); hours sets the window (default 8)."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "release_work_order"
-description = "Release a scheduled work order to the floor (gated on routing/work centers)"
+description = "Release a scheduled work order to the floor. Gated: requires a line, a routing, and a work center on every operation; assigns an output lot code."
 risk_class = "internal_write"
 requires_approval = true
 credential_bindings = []
 
 [[tools]]
 name = "start_operation"
-description = "Start a routing operation by sequence"
+description = "Start a routing operation by sequence number (moves the work order to InProgress)."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "complete_operation"
-description = "Complete a routing operation"
+description = "Complete a routing operation; when all are done the work order becomes Completed."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "record_output"
-description = "Record good/scrap output against a work order"
+description = "Record produced output (good/scrap) against a work order."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "close_work_order"
-description = "Close/disposition a completed work order (requires good output)"
+description = "Close/disposition a Completed work order (requires good output). Gated."
 risk_class = "internal_write"
 requires_approval = true
 credential_bindings = []
 
 [[tools]]
 name = "cancel_work_order"
-description = "Cancel a work order with a reason"
+description = "Cancel a work order with a reason. Gated."
 risk_class = "internal_write"
 requires_approval = true
 credential_bindings = []
 
 [[tools]]
 name = "start_run"
-description = "Start a production run on a work center"
+description = "Start a production run for a work order on a work center, with planned available minutes. Sets the work center Running."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "log_run_output"
-description = "Log good/scrap counts against a run"
+description = "Log good/scrap counts against a run."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "log_downtime"
-description = "Log a downtime event on a run (for OEE availability)"
+description = "Log a downtime event on a run (planned or unplanned) for OEE availability."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "end_run"
-description = "End a production run"
+description = "End a production run (sets the work center Idle)."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "get_oee"
-description = "Compute OEE (availability × performance × quality) for a run"
+description = "Compute OEE (Availability × Performance × Quality) for a run, with the component factors and counts."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "record_test"
-description = "Record a unit test result (pass/fail with defect code)"
+description = "Record a unit test result (pass/fail with defect code) against a work order. Use for factory test yield."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "yield_report"
-description = "First-pass yield and defect Pareto for a work order or all"
+description = "First-pass yield and a defect-code Pareto, for one work order or across all."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "consume_material"
-description = "Record consumption of a component lot into a work order (genealogy)"
+description = "Record consumption of a component lot/serial into a work order (builds the genealogy graph)."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "trace_forward"
-description = "Forward trace (recall): work orders/output lots that used a component lot"
+description = "Forward trace (recall): given a component lot, list the work orders and output lots that used it."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "trace_backward"
-description = "Backward trace: component lots consumed into a work order"
+description = "Backward trace: given a work order, list all component lots consumed into it."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
