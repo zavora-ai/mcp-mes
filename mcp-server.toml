@@ -1,6 +1,6 @@
 server_id = "mcp_mes"
 display_name = "Mes"
-version = "1.0.0"
+version = "1.1.0"
 domain = "manufacturing"
 sdk_version = "0.2.0"
 risk_level = "medium"

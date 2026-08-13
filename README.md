@@ -120,7 +120,7 @@ cargo build --release
 ```toml
 server_id = "mcp_mes"
 display_name = "Manufacturing Execution System"
-version = "1.0.0"
+version = "1.1.0"
 domain = "manufacturing"
 risk_level = "medium"
 writes_allowed = "gated"
